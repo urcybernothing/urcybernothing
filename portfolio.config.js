@@ -1,7 +1,7 @@
 // ROOTXAKSHIT — personal cinematic portfolio configuration
 // Adapted from itzstalker/cinematic-portfolio (MIT); original source credits remain intact.
 module.exports = {
- site:{title:"ROOTXAKSHIT — Beyond the Ordinary",description:"The personal space of ROOTXAKSHIT — developer, curious mind and cybersecurity enthusiast.",url:"",lang:"en",favicon:"",ogImage:"assets/rootxakshit-hero.webp",themeColor:"#020604"},
+ site:{title:"ROOTXAKSHIT — Beyond the Ordinary",description:"The personal space of ROOTXAKSHIT — developer, curious mind and cybersecurity enthusiast.",url:"https://rootxakshit.vercel.app/",lang:"en",favicon:"",ogImage:"assets/rootxakshit-hero.webp",themeColor:"#020604"},
  theme:{accent:"#00d982",highlight:"#a7ff63",buttonTop:"#12f29b",buttonBottom:"#064b32"},
  features:{intro:true,starfield:true,filmGrain:true,protectContent:false},
  profile:{name:"ROOTXAKSHIT",pfp:"assets/rootxakshit-hero.webp",tagline:"INDEPENDENT DEVELOPER · DIGITAL EXPLORER",greeting:"I build. I break. I learn. I evolve.",button:"Enter my world",introHint:"tap to enter",description:"Hey, I’m Anurag — known online as ROOTXAKSHIT. I’m drawn to the space where software, creativity and security meet. I enjoy understanding how systems work, building useful digital experiences, and learning how to make technology more reliable. Still exploring. Always building. Never done.",typing:["ROOTXAKSHIT","DEVELOPER","CYBER ENTHUSIAST"]},
