@@ -63,41 +63,19 @@ const frame=t=>{if(done)return;t0??=t;const s=(t-t0)/1000;x.clearRect(0,0,W,H);
   if(s>=3.7)return open();requestAnimationFrame(frame)};
 const init=()=>{try{build();t0=undefined;requestAnimationFrame(frame)}catch(e){open()}};
 
-/* ROOTXAKSHIT original in-page ambient soundtrack — no visible controls */
-let audioCtx=null,musicOn=false,musicTimer=null,step=0,master=null;
-const notes=[130.81,155.56,196.00,233.08,196.00,155.56,174.61,207.65];
-const playTone=(freq,when,duration,volume,type='sine')=>{
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
- osc.type=type;osc.frequency.setValueAtTime(freq,when);
- filter.type='lowpass';filter.frequency.setValueAtTime(1200,when);
- gain.gain.setValueAtTime(.0001,when);gain.gain.linearRampToValueAtTime(volume,when+.8);
- gain.gain.setTargetAtTime(.0001,when+duration*.55,.8);
- osc.connect(filter);filter.connect(gain);gain.connect(master);
- osc.start(when);osc.stop(when+duration+2);
-};
-const scheduleMusic=()=>{
- if(!musicOn||!audioCtx||audioCtx.state!=='running')return;
- const now=audioCtx.currentTime;
- for(let i=0;i<4;i++){
-  const n=(step+i)%notes.length,t=now+i*1.15;
-  playTone(notes[n],t,3.8,.085,'triangle');
-  if(i===0||i===2)playTone(notes[n]/2,t,4.2,.11,'sine');
-  playTone(notes[n]*2,t+.12,2.1,.035,'sine');
- }
- step=(step+4)%notes.length;
-};
-const startMusic=async()=>{
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC||musicOn)return;
-  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.72;master.connect(audioCtx.destination)}
-  if(audioCtx.state!=='running')await audioCtx.resume();
-  if(audioCtx.state!=='running'||musicOn)return;
-  musicOn=true;scheduleMusic();
-  if(musicTimer)clearInterval(musicTimer);
-  musicTimer=setInterval(scheduleMusic,4600);
- }catch(e){/* Audible autoplay is restricted until a visitor gesture in many browsers. */}
-};
-// Try autoplay on load. If the browser blocks it, start on the first real user gesture anywhere.
+/* ROOTXAKSHIT original PHONK soundtrack — fast 150 BPM drift beat, no visible controls */
+let audioCtx=null,musicOn=false,musicTimer=null,nextStepTime=0,step=0,master=null,noiseBuffer=null;
+const BPM=150,BEAT=60/BPM,STEP=BEAT/4;
+const cowbellNotes=[587.33,698.46,783.99,698.46,523.25,587.33,783.99,880];
+const makeNoise=()=>{const b=audioCtx.createBuffer(1,audioCtx.sampleRate,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+const kick=t=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(155,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);g.gain.setValueAtTime(.95,t);g.gain.exponentialRampToValueAtTime(.001,t+.34);o.connect(g);g.connect(master);o.start(t);o.stop(t+.36);const sub=audioCtx.createOscillator(),sg=audioCtx.createGain();sub.type='sine';sub.frequency.setValueAtTime(52,t);sg.gain.setValueAtTime(.28,t);sg.gain.exponentialRampToValueAtTime(.001,t+.24);sub.connect(sg);sg.connect(master);sub.start(t);sub.stop(t+.25)};
+const snare=t=>{const src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=noiseBuffer;f.type='highpass';f.frequency.value=1400;g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(t+.17);const o=audioCtx.createOscillator(),og=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(190,t);og.gain.setValueAtTime(.18,t);og.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(og);og.connect(master);o.start(t);o.stop(t+.12)};
+const hat=(t,accent=false)=>{const src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=noiseBuffer;f.type='highpass';f.frequency.value=accent?9000:10500;g.gain.setValueAtTime(accent?.12:.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.045);src.connect(f);f.connect(g);g.connect(master);src.start(t);src.stop(t+.05)};
+const cowbell=(t,freq)=>{const a=audioCtx.createOscillator(),b=audioCtx.createOscillator(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();a.type='square';b.type='square';a.frequency.value=freq;b.frequency.value=freq*1.48;f.type='bandpass';f.frequency.value=1800;f.Q.value=1.2;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.19,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.19);a.connect(f);b.connect(f);f.connect(g);g.connect(master);a.start(t);b.start(t);a.stop(t+.2);b.stop(t+.2)};
+const bass=(t,freq)=>{const o=audioCtx.createOscillator(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(freq,t);f.type='lowpass';f.frequency.setValueAtTime(170,t);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.2)};
+const scheduleStep=(n,t)=>{const s=n%16;if([0,6,8,14].includes(s))kick(t);if([4,12].includes(s))snare(t);if(s%2===0)hat(t,s%4===0);else if(s===7||s===15)hat(t,false);if([0,3,6,8,11,14].includes(s))cowbell(t,cowbellNotes[(n*3+s)%cowbellNotes.length]);if([0,6,8,14].includes(s))bass(t,[55,55,65.41,49][Math.floor(n/16)%4])};
+const scheduler=()=>{if(!musicOn||!audioCtx||audioCtx.state!=='running')return;while(nextStepTime<audioCtx.currentTime+.12){scheduleStep(step++,nextStepTime);nextStepTime+=STEP}};
+const startMusic=async()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC||musicOn)return;if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.82;master.connect(audioCtx.destination);noiseBuffer=makeNoise()}if(audioCtx.state!=='running')await audioCtx.resume();if(audioCtx.state!=='running'||musicOn)return;musicOn=true;nextStepTime=audioCtx.currentTime+.04;step=0;scheduler();if(musicTimer)clearInterval(musicTimer);musicTimer=setInterval(scheduler,25)}catch(e){/* Browsers may require a first visitor gesture before audible playback. */}};
 startMusic();
 const unlockMusic=()=>{if(!musicOn)startMusic()};
 document.addEventListener('pointerdown',unlockMusic,{capture:true,passive:true});
