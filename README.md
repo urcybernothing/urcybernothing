@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<a href="https://rootxakshit-urcybernothings-projects.vercel.app/"><strong>↗ OPEN THE ROOTXAKSHIT PORTFOLIO WEBSITE</strong></a>
+
 <img src="assets/profile-banner.svg" alt="ROOTXAKSHIT — Software, Backend and Cybersecurity" width="100%"/>
 
 ### Software Developer · Backend Engineer · Security Enthusiast
