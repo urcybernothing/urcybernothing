@@ -62,6 +62,55 @@ const frame=t=>{if(done)return;t0??=t;const s=(t-t0)/1000;x.clearRect(0,0,W,H);
   x.globalAlpha=1;
   if(s>=3.7)return open();requestAnimationFrame(frame)};
 const init=()=>{try{build();t0=undefined;requestAnimationFrame(frame)}catch(e){open()}};
+
+/* ROOTXAKSHIT original in-page ambient soundtrack (Web Audio, no external player) */
+const musicBtn=document.createElement('button');
+musicBtn.id='music-toggle';musicBtn.type='button';musicBtn.setAttribute('aria-label','Turn background music on');
+musicBtn.innerHTML='<span class="music-icon">♫</span><span class="music-label">MUSIC OFF</span>';
+document.body.append(musicBtn);
+let audioCtx=null,musicOn=false,musicTimer=null,step=0,master=null;
+const notes=[130.81,155.56,196.00,233.08,196.00,155.56,174.61,207.65];
+const playTone=(freq,when,duration,volume,type='sine')=>{
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);
+ filter.type='lowpass';filter.frequency.setValueAtTime(950,when);
+ gain.gain.setValueAtTime(.0001,when);gain.gain.linearRampToValueAtTime(volume,when+.8);
+ gain.gain.setTargetAtTime(.0001,when+duration*.55,.8);
+ osc.connect(filter);filter.connect(gain);gain.connect(master);
+ osc.start(when);osc.stop(when+duration+2);
+};
+const scheduleMusic=()=>{
+ if(!musicOn||!audioCtx)return;
+ const now=audioCtx.currentTime;
+ for(let i=0;i<4;i++){
+  const n=(step+i)%notes.length,t=now+i*1.15;
+  playTone(notes[n],t,3.8,.025,'triangle');
+  if(i===0||i===2)playTone(notes[n]/2,t,4.2,.045,'sine');
+  playTone(notes[n]*2,t+.12,2.1,.009,'sine');
+ }
+ step=(step+4)%notes.length;
+};
+const startMusic=async()=>{
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.42;master.connect(audioCtx.destination)}
+  await audioCtx.resume();if(musicOn)return;
+  musicOn=true;musicBtn.classList.add('playing');musicBtn.setAttribute('aria-label','Turn background music off');
+  musicBtn.querySelector('.music-label').textContent='MUSIC ON';
+  scheduleMusic();musicTimer=setInterval(scheduleMusic,4600);
+ }catch(e){musicBtn.querySelector('.music-label').textContent='TAP TO PLAY'}
+};
+const stopMusic=async()=>{
+ musicOn=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;
+ if(master&&audioCtx){master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.12);setTimeout(()=>{if(!musicOn&&master)master.gain.setTargetAtTime(.42,audioCtx.currentTime,.5)},450)}
+ musicBtn.classList.remove('playing');musicBtn.setAttribute('aria-label','Turn background music on');
+ musicBtn.querySelector('.music-label').textContent='MUSIC OFF';
+};
+musicBtn.addEventListener('click',()=>musicOn?stopMusic():startMusic());
+const tryAutoplay=()=>startMusic();
+document.addEventListener('DOMContentLoaded',tryAutoplay,{once:true});
+$('#intro').addEventListener('click',()=>{if(!musicOn)startMusic()});
+
 $('#intro').onclick=open;$('#intro').onkeydown=open;setTimeout(()=>done||open(),7000);
 // fixed 3D star field behind the page; scroll speed pushes you through it
 const sp={on:false},spc=$('#space'),sx=spc.getContext('2d');let SW,SH,SD=1,lastY=scrollY,vel=0,pmx=0,pmy=0;
