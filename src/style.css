@@ -275,12 +275,3 @@ body{background:radial-gradient(ellipse at 50% 18%,#08231a 0,#030807 34%,#000 78
 #credits .credit:last-of-type span{color:#7effc4}
 @media(min-width:900px){#hero .stage:before{inset:14% 8% 12% 50%}.art{width:min(40vw,76svh)}.pile article{border-radius:34px}.pile article:hover{box-shadow:0 34px 85px #000e,0 0 45px #00d98224,inset 0 1px #ffffff30}}
 @media(prefers-reduced-motion:reduce){.pile article:hover .ph img{transform:none}}
-
-/* Floating in-page soundtrack control */
-#music-toggle{position:fixed;z-index:12;right:16px;top:50%;translate:0 -50%;display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid #64ffc5aa;border-radius:999px;color:#c8ffe7;background:linear-gradient(145deg,#0d3828ee,#03140fee);box-shadow:0 10px 35px #000b,0 0 25px #00e58a26,inset 0 1px #ffffff30;backdrop-filter:blur(16px);font:600 10px Poppins,system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;writing-mode:horizontal-tb;transition:transform .25s,box-shadow .25s}
-#music-toggle:active{transform:scale(.94)}
-#music-toggle .music-icon{font-size:20px;line-height:1;color:#76ffc8}
-#music-toggle.playing{border-color:#8dffd0;box-shadow:0 10px 35px #000b,0 0 30px #00f59a55,inset 0 1px #ffffff45}
-#music-toggle.playing .music-icon{animation:musicPulse 1.3s ease-in-out infinite}
-@keyframes musicPulse{50%{transform:scale(1.25);text-shadow:0 0 14px #00ff99}}
-@media(max-width:600px){#music-toggle{right:10px;padding:11px 12px;gap:7px}.music-label{font-size:9px}}
