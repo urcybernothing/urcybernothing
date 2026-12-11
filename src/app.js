@@ -63,42 +63,47 @@ const frame=t=>{if(done)return;t0??=t;const s=(t-t0)/1000;x.clearRect(0,0,W,H);
   if(s>=3.7)return open();requestAnimationFrame(frame)};
 const init=()=>{try{build();t0=undefined;requestAnimationFrame(frame)}catch(e){open()}};
 
-/* ROOTXAKSHIT original in-page ambient soundtrack — automatic, no visible controls */
+/* ROOTXAKSHIT original in-page ambient soundtrack — no visible controls */
 let audioCtx=null,musicOn=false,musicTimer=null,step=0,master=null;
 const notes=[130.81,155.56,196.00,233.08,196.00,155.56,174.61,207.65];
 const playTone=(freq,when,duration,volume,type='sine')=>{
  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
  osc.type=type;osc.frequency.setValueAtTime(freq,when);
- filter.type='lowpass';filter.frequency.setValueAtTime(950,when);
+ filter.type='lowpass';filter.frequency.setValueAtTime(1200,when);
  gain.gain.setValueAtTime(.0001,when);gain.gain.linearRampToValueAtTime(volume,when+.8);
  gain.gain.setTargetAtTime(.0001,when+duration*.55,.8);
  osc.connect(filter);filter.connect(gain);gain.connect(master);
  osc.start(when);osc.stop(when+duration+2);
 };
 const scheduleMusic=()=>{
- if(!musicOn||!audioCtx)return;
+ if(!musicOn||!audioCtx||audioCtx.state!=='running')return;
  const now=audioCtx.currentTime;
  for(let i=0;i<4;i++){
   const n=(step+i)%notes.length,t=now+i*1.15;
-  playTone(notes[n],t,3.8,.025,'triangle');
-  if(i===0||i===2)playTone(notes[n]/2,t,4.2,.045,'sine');
-  playTone(notes[n]*2,t+.12,2.1,.009,'sine');
+  playTone(notes[n],t,3.8,.085,'triangle');
+  if(i===0||i===2)playTone(notes[n]/2,t,4.2,.11,'sine');
+  playTone(notes[n]*2,t+.12,2.1,.035,'sine');
  }
  step=(step+4)%notes.length;
 };
 const startMusic=async()=>{
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC||musicOn)return;
-  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.42;master.connect(audioCtx.destination)}
-  await audioCtx.resume();
-  if(audioCtx.state!=='running')return;
-  musicOn=true;scheduleMusic();musicTimer=setInterval(scheduleMusic,4600);
- }catch(e){/* Browser autoplay policy may require a visitor gesture. */}
+  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.72;master.connect(audioCtx.destination)}
+  if(audioCtx.state!=='running')await audioCtx.resume();
+  if(audioCtx.state!=='running'||musicOn)return;
+  musicOn=true;scheduleMusic();
+  if(musicTimer)clearInterval(musicTimer);
+  musicTimer=setInterval(scheduleMusic,4600);
+ }catch(e){/* Audible autoplay is restricted until a visitor gesture in many browsers. */}
 };
-// Attempt immediately on page load; retry on the intro's first user interaction.
+// Try autoplay on load. If the browser blocks it, start on the first real user gesture anywhere.
 startMusic();
-$('#intro').addEventListener('pointerdown',()=>{if(!musicOn)startMusic()},{passive:true});
-
+const unlockMusic=()=>{if(!musicOn)startMusic()};
+document.addEventListener('pointerdown',unlockMusic,{capture:true,passive:true});
+document.addEventListener('keydown',unlockMusic,{capture:true});
+document.addEventListener('touchstart',unlockMusic,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audioCtx&&audioCtx.state!=='running')startMusic()});
 $('#intro').onclick=open;$('#intro').onkeydown=open;setTimeout(()=>done||open(),7000);
 // fixed 3D star field behind the page; scroll speed pushes you through it
 const sp={on:false},spc=$('#space'),sx=spc.getContext('2d');let SW,SH,SD=1,lastY=scrollY,vel=0,pmx=0,pmy=0;
