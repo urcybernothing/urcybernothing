@@ -13,5 +13,5 @@ module.exports = {
   {title:"Systems & Automation",image:"assets/systems.svg",description:"Linux, APIs and automation — connecting the pieces behind powerful digital systems."},
   {title:"Creative Technology",image:"assets/creative.svg",description:"Blending visuals, interaction and storytelling into immersive digital experiences."}
  ],
- contact:[{label:"GitHub",value:"urcybernothing",url:"https://github.com/urcybernothing"},{label:"Instagram",value:"@rootxakshit",url:"https://www.instagram.com/rootxakshit/"},{label:"Original soundtrack · Neon Ascension",value:"TAP TO LISTEN ↗",url:"https://suno.com/song/60031524-566e-4e94-b46b-baac845fe358"}]
+ contact:[{label:"GitHub",value:"urcybernothing",url:"https://github.com/urcybernothing"},{label:"Instagram",value:"@rootxakshit",url:"https://www.instagram.com/rootxakshit/"}]
 };
