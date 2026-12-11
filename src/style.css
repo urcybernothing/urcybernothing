@@ -275,3 +275,25 @@ body{background:radial-gradient(ellipse at 50% 18%,#08231a 0,#030807 34%,#000 78
 #credits .credit:last-of-type span{color:#7effc4}
 @media(min-width:900px){#hero .stage:before{inset:14% 8% 12% 50%}.art{width:min(40vw,76svh)}.pile article{border-radius:34px}.pile article:hover{box-shadow:0 34px 85px #000e,0 0 45px #00d98224,inset 0 1px #ffffff30}}
 @media(prefers-reduced-motion:reduce){.pile article:hover .ph img{transform:none}}
+
+/* ROOTXAKSHIT PHONK EDITION — sharper contrast, energetic neon and cleaner mobile UI */
+:root{--rx-neon:#00f5a0;--rx-cyan:#55e8ff}
+body{color:#d2e1da;background-color:#020605}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 3px,#00ff9d12 4px,transparent 5px 7px),linear-gradient(115deg,transparent 20%,#00ff9d0a 48%,transparent 72%)}
+#hero .stage:after{content:"";position:absolute;z-index:-1;inset:12% -18%;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#00f5a018 49%,#55e8ff12 52%,transparent 66%);transform:skewY(-12deg);filter:blur(18px)}
+h1{text-shadow:3px 0 #00f5a055,-3px 0 #55e8ff33,0 0 54px #00f5a02e}
+#intro span{font-weight:600;letter-spacing:.28em;color:#baffdf;text-shadow:0 0 18px #00f5a0}
+#tag{letter-spacing:.08em}
+#words{color:#f4fff9;text-wrap:pretty}
+#words span{opacity:.32}
+.px{letter-spacing:.12em;text-shadow:0 0 18px #00f5a080}
+.pile article,.frame{border-color:#00f5a044;box-shadow:0 24px 70px #000d,inset 0 1px #d8fff022,0 0 26px #00f5a00d}
+.pile article.hot{background:linear-gradient(135deg,#00a96c,#05251a 72%)}
+.pile h3,.frame h3{text-shadow:0 0 24px #00f5a033}
+.tx p,.frame p,.credit{color:#c1d2ca}
+.credit{border-color:#baffdf30}
+.credit b{transition:color .25s,text-shadow .25s}
+.cut{font-weight:700;letter-spacing:.035em}
+#line{height:3px;box-shadow:0 0 14px #00f5a0}
+@media(max-width:600px){.stage{padding-left:20px;padding-right:20px}#hero .stage{gap:14px}.art{border-radius:22px}#tag{font-size:14px;right:12px;max-width:62vw;overflow:hidden}.pile article{border-radius:22px}.tx{padding:14px 17px 19px}.tx p{font-size:13px;line-height:1.65}#credits{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){body:before,#hero .stage:after{display:none}}
