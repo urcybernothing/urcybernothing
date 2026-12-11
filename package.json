@@ -1,0 +1,18 @@
+{
+  "name": "rootxakshit-cinematic-portfolio",
+  "version": "1.0.0",
+  "description": "A cinematic, scroll-driven developer portfolio. Edit one config file, deploy to Vercel.",
+  "private": false,
+  "license": "MIT",
+  "author": "ROOTXAKSHIT",
+  "homepage": "https://github.com/urcybernothing/urcybernothing",
+  "repository": { "type": "git", "url": "git+https://github.com/itzstalker/cinematic-portfolio.git" },
+  "bugs": { "url": "https://github.com/itzstalker/cinematic-portfolio/issues" },
+  "keywords": ["portfolio", "cinematic", "vercel", "scrollytelling", "vanilla-js", "telegram"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
+    "start": "node scripts/dev.js"
+  }
+}

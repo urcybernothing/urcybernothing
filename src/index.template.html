@@ -1,0 +1,24 @@
+<!doctype html>
+<!--
+//---------- © itzstalker@subdict
+//---------- ᴘʀᴏJᴇᴄᴛ - Cinematic Portfolio
+//---------- Made by t.me/subdict
+//-------------------------------------------------------
+-->
+<html lang="{{LANG}}" class="{{HTML_CLASS}}"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{{HEAD}}
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@100;200&family=Pixelify+Sans&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v={{CSS_HASH}}">
+</head><body {{BODY_ATTRS}}>
+<canvas id="space" aria-hidden="true"></canvas>
+<div id="intro" role="button" tabindex="0" aria-label="Skip intro"><canvas id="ice"></canvas><span>{{INTRO_HINT}}</span></div>
+<div id="shut" aria-hidden="true"><i></i><i></i></div>
+<canvas id="grain" width="180" height="320" aria-hidden="true"></canvas><div id="line"></div><div id="vig" aria-hidden="true"></div><div id="leak" aria-hidden="true"></div>
+<div id="tag" role="img" aria-label="{{NAME}}" data-names='{{TYPING}}'><span id="tt"></span></div>
+<main>
+{{MAIN}}
+</main>
+<script src="app.js?v={{JS_HASH}}"></script>
+</body></html>
